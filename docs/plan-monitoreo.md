@@ -21,17 +21,32 @@ Cubre los tres frentes del monitoreo de aplicaciones: **logs**, **rendimiento** 
 |---|---|---|
 | `logs/ecoandina.log` | Todo desde nivel INFO: arranque, auditoría, tareas programadas | Diario o al llegar a 20 MB; 30 días; máximo 1 GB |
 | `logs/ecoandina-alertas.log` | Solo WARN y ERROR | Diario; 90 días |
-| `logs/ecoandina-peticiones.log` | Una línea por petición a `/api`: método, ruta, código, tiempo e IP | Diario; 14 días |
+| `logs/ecoandina-peticiones.log` | Una línea por petición a `/api`: método, ruta, código, tiempo, IP, usuario e id de transacción | Diario; 14 días |
+| `logs/ecoandina-auditoria.log` | Copia en texto de la bitácora de auditoría (logger `auditoria`): acción, módulo, registro, usuario, IP y transacción | Diario; 365 días (igual que la retención de CU22) |
 
 Los archivos rotados se guardan comprimidos en `logs/historial/`. La carpeta se puede cambiar con la variable `LOG_DIR`.
 En Docker los logs quedan en el volumen `backend-logs`, y también se pueden ver con `docker compose logs -f backend`.
 
+**Contexto de cada línea (MDC).** `RegistroPeticionesFilter` abre un identificador de transacción corto (`txId`)
+y guarda la IP de origen; `ContextoLogFilter`, dentro de la cadena de Spring Security y justo después de validar
+el JWT, agrega el usuario. Todas las líneas que se escriben mientras se atiende la petición llevan
+`[tx=... usr=...]`, y el mismo `txId` se devuelve al cliente en la cabecera `X-Request-Id`. Así, ante un
+reclamo ("me salió un error al validar"), se busca ese id y se ven juntas la petición, lo que hizo el servicio
+y el registro de auditoría:
+
+```
+$ grep f94776ec logs/*.log
+ecoandina-peticiones.log: 2026-12-04 22:08:06 INFO  POST /api/mantenimiento/depuracion-auditoria 200 25ms ip=10.0.0.7 usuario=admin tx=f94776ec
+ecoandina.log:            2026-12-04 22:08:06 [http-nio-8082-exec-3] INFO  c.g.r.E.service.AuditoriaService [tx=f94776ec usr=admin] - Depuración de auditoría: 0 registros ...
+ecoandina-auditoria.log:  2026-12-04 22:08:06 usr=admin ip=10.0.0.7 tx=f94776ec Auditoría: ELIMINAR Auditoría Depuración por admin
+```
+
 Ejemplo de `ecoandina-peticiones.log`:
 
 ```
-2026-11-25 10:14:03 INFO  POST /api/generaciones 201 84ms ip=192.168.1.20
-2026-11-25 10:15:41 INFO  POST /api/auth/login 429 3ms ip=192.168.1.37
-2026-11-25 10:16:12 WARN  PETICION_LENTA GET /api/reportes 200 1830ms ip=192.168.1.15
+2026-11-25 10:14:03 INFO  POST /api/generaciones 201 84ms ip=192.168.1.20 usuario=rhuaman tx=3fa2c91d
+2026-11-25 10:15:41 INFO  POST /api/auth/login 429 3ms ip=192.168.1.37 usuario=- tx=8b10e4a7
+2026-11-25 10:16:12 WARN  PETICION_LENTA GET /api/reportes 200 1830ms ip=192.168.1.15 usuario=psalas tx=c45d0b12
 ```
 
 Mensajes clave que hay que buscar en `ecoandina-alertas.log`:

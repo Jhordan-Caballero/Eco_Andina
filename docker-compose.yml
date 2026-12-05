@@ -37,6 +37,12 @@ services:
     volumes:
       - backend-logs:/app/logs
       - backend-uploads:/app/uploads
+    # Alias único: en Dokploy el frontend también está en la red compartida dokploy-network, donde otro
+    # proyecto puede tener un servicio llamado "backend" (causó 502 en /api). nginx usa este alias.
+    networks:
+      default:
+        aliases:
+          - ecoandina-backend
     # Monitoreo: Docker marca el contenedor como "unhealthy" si /actuator/health no responde UP
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8082/actuator/health || exit 1"]

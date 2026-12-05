@@ -1,5 +1,6 @@
 package com.gestion.residuos.Eco_Andino.config;
 
+import com.gestion.residuos.Eco_Andino.monitoreo.ContextoLogFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,6 +22,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
 import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
@@ -58,7 +60,9 @@ public class SecurityConfig {
                 .oauth2ResourceServer(oauth2 -> oauth2
                         // Un token vencido que el cliente reenvíe por costumbre no debe impedir iniciar sesión
                         .bearerTokenResolver(request -> LOGIN.matches(request) ? null : bearerTokenResolver.resolve(request))
-                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())));
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())))
+                // Monitoreo: con el JWT ya validado, agrega el usuario al contexto de los logs (MDC)
+                .addFilterAfter(new ContextoLogFilter(), BearerTokenAuthenticationFilter.class);
 
         return http.build();
     }

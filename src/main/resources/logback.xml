@@ -4,10 +4,13 @@
         - ecoandina.log: todo desde INFO. Un archivo por día, comprimido al rotar.
         - ecoandina-alertas.log: solo WARN y ERROR, para revisar rápido lo que falló.
         - ecoandina-peticiones.log: una línea por petición a la API (método, ruta, estado, tiempo y usuario).
+        - ecoandina-auditoria.log: copia en texto de la bitácora de auditoría (quién hizo qué, desde qué IP).
+        Cada línea lleva el contexto MDC de la petición: tx (id de transacción, igual a la cabecera X-Request-Id)
+        y usr (usuario autenticado). Lo agregan RegistroPeticionesFilter y ContextoLogFilter.
         La carpeta se cambia con la variable de entorno LOG_DIR (por defecto "logs").
     -->
     <property name="LOG_DIR" value="${LOG_DIR:-logs}" />
-    <property name="PATRON" value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n" />
+    <property name="PATRON" value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} [tx=%X{txId:--} usr=%X{usuario:--}] - %msg%n" />
 
     <!-- Muestra los logs en la consola del IDE / docker logs -->
     <appender name="CONSOLA" class="ch.qos.logback.core.ConsoleAppender">
@@ -56,6 +59,24 @@
             <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %msg%n</pattern>
         </encoder>
     </appender>
+
+    <!-- Bitácora de auditoría en archivo (RNF006): la escribe AuditoriaService con el logger "auditoria".
+         Se conserva un año, igual que la retención por defecto de la auditoría en la base de datos (CU22) -->
+    <appender name="AUDITORIA" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/ecoandina-auditoria.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/historial/ecoandina-auditoria.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+            <maxHistory>365</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} usr=%X{usuario:--} ip=%X{ip:--} tx=%X{txId:--} %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Además de su archivo, la auditoría sigue apareciendo en ecoandina.log y en la consola (additivity) -->
+    <logger name="auditoria" level="INFO">
+        <appender-ref ref="AUDITORIA" />
+    </logger>
 
     <logger name="com.gestion.residuos.Eco_Andino.monitoreo.RegistroPeticionesFilter" level="INFO" additivity="false">
         <appender-ref ref="PETICIONES" />

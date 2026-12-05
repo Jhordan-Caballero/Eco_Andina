@@ -6,8 +6,9 @@ Quince clases de dominio agrupadas en control de acceso (`Usuario`, `Rol`, `Perm
 (`Area`, `Residuo`, `Contenedor`, `Transportista`, `Gestor`) y operación (`Generacion`, `Movimiento`,
 `Recoleccion`, `DetalleRecoleccion`, `Incidencia`, `Documento`, `Auditoria`).
 
-Las clases marcadas `<<implementado>>` ya existen en el backend; el resto es el diseño de los módulos
-pendientes. Ver [modelo-entidad-relacion.md](modelo-entidad-relacion.md) para las tablas, el estado de
+Todas las clases están implementadas como entidades JPA en el paquete `entity` del backend (casos de uso
+CU01–CU22). El backend agrega además clases de apoyo que no cambian el diseño: `Vehiculo`, `Observacion`,
+`SeguimientoIncidencia` y `ConfiguracionAuditoria`. Ver [modelo-entidad-relacion.md](modelo-entidad-relacion.md) para las tablas, el estado de
 implementación y las decisiones de simplificación (no está normalizado a 3FN a propósito, salvo roles y
 permisos), y [roles-y-permisos.md](roles-y-permisos.md) para la matriz de acceso.
 
@@ -50,6 +51,7 @@ classDiagram
         +String requisitos
     }
     class Area {
+        <<implementado>>
         +Integer idArea
         +String codigo
         +String nombre
@@ -57,6 +59,7 @@ classDiagram
         +String estado
     }
     class Contenedor {
+        <<implementado>>
         +Integer idContenedor
         +String codigo
         +String tipo
@@ -66,6 +69,7 @@ classDiagram
         +tieneEspacio(Decimal cantidad) Boolean
     }
     class Generacion {
+        <<implementado>>
         +Integer idGeneracion
         +Decimal cantidad
         +DateTime fecha
@@ -75,6 +79,7 @@ classDiagram
         +String evidenciaUrl
     }
     class Movimiento {
+        <<implementado>>
         +Integer idMovimiento
         +String origen
         +String destino
@@ -84,6 +89,7 @@ classDiagram
         +String observaciones
     }
     class Transportista {
+        <<implementado>>
         +Integer idTransportista
         +String empresa
         +String ruc
@@ -95,6 +101,7 @@ classDiagram
         +estaVigente() Boolean
     }
     class Gestor {
+        <<implementado>>
         +Integer idGestor
         +String empresa
         +String ruc
@@ -105,6 +112,7 @@ classDiagram
         +estaVigente() Boolean
     }
     class Recoleccion {
+        <<implementado>>
         +Integer idRecoleccion
         +String numeroOrden
         +DateTime fechaProgramada
@@ -119,10 +127,12 @@ classDiagram
         +cerrar()
     }
     class DetalleRecoleccion {
+        <<implementado>>
         +Integer idDetalle
         +Decimal cantidad
     }
     class Incidencia {
+        <<implementado>>
         +Integer idIncidencia
         +String tipo
         +String descripcion
@@ -134,6 +144,7 @@ classDiagram
         +cerrar()
     }
     class Documento {
+        <<implementado>>
         +Integer idDocumento
         +String tipo
         +String nombreArchivo
@@ -142,6 +153,7 @@ classDiagram
         +String estadoValidacion
     }
     class Auditoria {
+        <<implementado>>
         +Integer idAuditoria
         +String accion
         +String entidad
@@ -182,17 +194,17 @@ classDiagram
 | `Rol` | implementado | Perfil de acceso (Generador, Supervisor, Administrador…); agrupa uno o varios `Permiso` |
 | `Permiso` | implementado | Acción concreta autorizable (ej. validar generación, cerrar incidencia); reutilizable entre roles |
 | `Residuo` | implementado | Catálogo de tipos de residuo, su peligrosidad y requisitos de manejo |
-| `Area` | pendiente | Área generadora de residuos (producción, mantenimiento, almacén…) |
-| `Contenedor` | pendiente | Punto de acopio físico; admite un único tipo de residuo |
-| `Generacion` | pendiente | Registro de residuo generado: cuánto, dónde, cuándo, por quién y si ya fue validado |
-| `Movimiento` | pendiente | Traslado interno de residuo entre áreas o zonas (origen → destino) |
-| `Transportista` | pendiente | Empresa autorizada de transporte externo |
-| `Gestor` | pendiente | Empresa autorizada de tratamiento o disposición final |
-| `Recoleccion` | pendiente | Orden de retiro: agenda, transportista, vehículo, recepción y destino, y su estado |
-| `DetalleRecoleccion` | pendiente | Línea de una recolección: qué contenedor/residuo y cuánta cantidad |
-| `Incidencia` | pendiente | Derrame, mezcla, retraso o rechazo, con severidad, acción correctiva y cierre |
-| `Documento` | pendiente | Manifiesto, constancia o evidencia adjunta a otra entidad |
-| `Auditoria` | pendiente | Registro de quién validó, modificó o cerró qué y cuándo |
+| `Area` | implementado (`AreaGeneradora`) | Área generadora de residuos (producción, mantenimiento, almacén…) |
+| `Contenedor` | implementado | Punto de acopio físico; admite un único tipo de residuo |
+| `Generacion` | implementado | Registro de residuo generado: cuánto, dónde, cuándo, por quién y si ya fue validado |
+| `Movimiento` | implementado | Traslado interno de residuo entre áreas o zonas (origen → destino) |
+| `Transportista` | implementado | Empresa autorizada de transporte externo |
+| `Gestor` | implementado | Empresa autorizada de tratamiento o disposición final |
+| `Recoleccion` | implementado | Orden de retiro: agenda, transportista, vehículo, recepción y destino, y su estado |
+| `DetalleRecoleccion` | implementado | Línea de una recolección: qué contenedor/residuo y cuánta cantidad |
+| `Incidencia` | implementado | Derrame, mezcla, retraso o rechazo, con severidad, acción correctiva y cierre |
+| `Documento` | implementado | Manifiesto, constancia o evidencia adjunta a otra entidad |
+| `Auditoria` | implementado | Registro de quién validó, modificó o cerró qué y cuándo |
 
 ## Diferencias con el diagrama de clases del informe
 

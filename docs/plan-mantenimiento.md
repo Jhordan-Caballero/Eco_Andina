@@ -106,7 +106,7 @@ Luego:
 | Tipo | Ejemplos en EcoAndina | Cómo se gestiona |
 |---|---|---|
 | Correctivo | Un error al cerrar una orden o un archivo que no se descarga | Issue en GitHub, rama `fix/...`, PR revisado por otro integrante, merge a `main` |
-| Preventivo | Actualizar Spring Boot, el driver de PostgreSQL o las dependencias del frontend con parches de seguridad | Revisión mensual (`./mvnw versions:display-dependency-updates`, `npm outdated`, alertas de Dependabot) |
+| Preventivo | Actualizar Spring Boot, el driver de PostgreSQL o las dependencias del frontend con parches de seguridad | Automática con Dependabot (`.github/dependabot.yml`): cada lunes revisa Maven y npm, y cada mes las imágenes de Docker; abre un pull request por actualización, que se prueba con `./mvnw test` antes del merge. Revisión manual complementaria: `./mvnw versions:display-dependency-updates`, `npm outdated` |
 | Adaptativo | Un cambio en la normativa de residuos, como un nuevo tipo de documento o de plazo | Actualizar el catálogo y las reglas en `VistaService`, con sus pruebas |
 | Evolutivo | Exportación a Excel o notificaciones por correo | Rama `feature/...` con PR |
 

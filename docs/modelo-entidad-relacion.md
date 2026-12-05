@@ -344,7 +344,7 @@ Estado: **implementado** (`Residuo`)
 
 ### area — Área generadora de residuos
 
-Estado: pendiente
+Estado: **implementado** (`AreaGeneradora`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -357,7 +357,7 @@ Estado: pendiente
 
 ### contenedor — Punto de acopio físico
 
-Estado: pendiente
+Estado: **implementado** (`Contenedor`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -371,7 +371,7 @@ Estado: pendiente
 
 ### generacion — Residuo generado y registrado
 
-Estado: pendiente
+Estado: **implementado** (`Generacion`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -389,7 +389,7 @@ Estado: pendiente
 
 ### movimiento — Traslado interno de residuo
 
-Estado: pendiente
+Estado: **implementado** (`Movimiento`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -406,7 +406,7 @@ Estado: pendiente
 
 ### transportista — Empresa de transporte externo
 
-Estado: pendiente
+Estado: **implementado** (`Transportista`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -421,7 +421,7 @@ Estado: pendiente
 
 ### gestor — Empresa de tratamiento o disposición final
 
-Estado: pendiente
+Estado: **implementado** (`Gestor`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -435,7 +435,7 @@ Estado: pendiente
 
 ### recoleccion — Orden de recolección
 
-Estado: pendiente
+Estado: **implementado** (`Recoleccion`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -455,7 +455,7 @@ Estado: pendiente
 
 ### detalle_recoleccion — Línea de una recolección
 
-Estado: pendiente
+Estado: **implementado** (`DetalleRecoleccion`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -467,7 +467,7 @@ Estado: pendiente
 
 ### incidencia — Derrame, mezcla, retraso o rechazo
 
-Estado: pendiente
+Estado: **implementado** (`Incidencia`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -484,7 +484,7 @@ Estado: pendiente
 
 ### documento — Manifiesto, constancia o evidencia
 
-Estado: pendiente
+Estado: **implementado** (`Documento`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|
@@ -500,7 +500,7 @@ Estado: pendiente
 
 ### auditoria — Registro de acciones (RF016)
 
-Estado: pendiente
+Estado: **implementado** (`Auditoria`)
 
 | Atributo | Tipo | Nota |
 |---|---|---|

@@ -30,6 +30,8 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class AuditoriaService {
     private static final Logger log = LoggerFactory.getLogger(AuditoriaService.class);
+    /** Logger propio de la bitácora: además de la tabla, cada evento queda en logs/ecoandina-auditoria.log. */
+    private static final Logger auditoriaLog = LoggerFactory.getLogger("auditoria");
 
     private static final Set<String> VALIDACIONES = Set.of("VALIDAR", "OBSERVAR", "APROBAR", "RECHAZAR");
 
@@ -57,7 +59,7 @@ public class AuditoriaService {
         auditoria.setRegistro(StringUtils.abbreviate(registro, 120));
         auditoria.setDetalle(StringUtils.abbreviate(detalle, 500));
         auditoriaRepository.save(auditoria);
-        log.info("Auditoría: {} {} {} por {}", accion, entidad, TextoUtil.paraLog(registro), usuario.getUsername());
+        auditoriaLog.info("Auditoría: {} {} {} por {}", accion, entidad, TextoUtil.paraLog(registro), usuario.getUsername());
     }
 
     @Transactional(readOnly = true)
