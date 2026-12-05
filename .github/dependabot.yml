@@ -1,0 +1,29 @@
+# Mantenimiento preventivo (docs/plan-mantenimiento.md, hallazgo MT-05): GitHub revisa cada semana las
+# dependencias del backend (Maven), del frontend (npm) y las imágenes base de Docker, y abre un pull request
+# cuando hay una versión nueva o un parche de seguridad. El pull request se revisa y se prueba con ./mvnw test
+# antes de hacer merge, como cualquier otro cambio.
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "America/Lima"
+    open-pull-requests-limit: 5
+    labels: ["dependencias", "backend"]
+
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "America/Lima"
+    open-pull-requests-limit: 5
+    labels: ["dependencias", "frontend"]
+
+  - package-ecosystem: "docker"
+    directories: ["/", "/frontend"]
+    schedule:
+      interval: "monthly"
+    labels: ["dependencias", "docker"]
